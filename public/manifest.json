@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Mapúa Announcement Hub",
+  "short_name": "Announcement Hub",
+  "version": "0.1.0",
+  "description": "All your Mapúa Blackboard course announcements on one page, with optional AI summaries and action items.",
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": {
+    "default_title": "Open Announcement Hub",
+    "default_icon": { "16": "icon-16.png", "32": "icon-32.png" }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["https://mapua.blackboard.com/*", "https://api.anthropic.com/*"]
+}

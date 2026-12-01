@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Red, white & gold theme.
+   brand = deep crimson red, gold = warm metallic gold. Neutrals use Tailwind's warm "stone". */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-brand-50: #fdf2f3;
+  --color-brand-100: #fbe4e6;
+  --color-brand-200: #f6cdd2;
+  --color-brand-300: #ee9fa9;
+  --color-brand-400: #e3677a;
+  --color-brand-500: #d13a52;
+  --color-brand-600: #b8203b;
+  --color-brand-700: #9b1730;
+  --color-brand-800: #81162d;
+  --color-brand-900: #6e162b;
+  --color-brand-950: #3d0713;
+
+  --color-gold-50: #fdf9ec;
+  --color-gold-100: #faf0cc;
+  --color-gold-200: #f4df95;
+  --color-gold-300: #ecc95a;
+  --color-gold-400: #e2b334;
+  --color-gold-500: #c9971c;
+  --color-gold-600: #a87714;
+  --color-gold-700: #865814;
+  --color-gold-800: #6f4717;
+  --color-gold-900: #5e3b18;
+  --color-gold-950: #361f09;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-white text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+}
+
+.card {
+  @apply rounded-xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 transition hover:border-gold-400 hover:bg-gold-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 disabled:opacity-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-gold-700 dark:hover:bg-stone-800;
+}
+
+/* Gold button with dark red text: the main call to action, sits on the red header band. */
+.btn-primary {
+  @apply border-gold-400 bg-gold-400 font-semibold text-brand-950 shadow-sm hover:border-gold-300 hover:bg-gold-300 dark:border-gold-400 dark:bg-gold-400 dark:text-brand-950 dark:hover:bg-gold-300;
+}
+
+/* Outline button for use on the red header band. */
+.btn-on-red {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/40 bg-white/10 px-3 py-1.5 text-sm font-medium text-white transition hover:border-gold-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition;
+}
+
+.chip-off {
+  @apply border-stone-300 bg-white text-stone-600 hover:border-gold-400 hover:bg-gold-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 dark:hover:bg-stone-800;
+}
+
+.chip-on {
+  @apply border-brand-700 bg-brand-700 text-white dark:border-brand-500 dark:bg-brand-600;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton {
+  @apply rounded bg-stone-200 dark:bg-stone-800;
+  background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s infinite;
+}
