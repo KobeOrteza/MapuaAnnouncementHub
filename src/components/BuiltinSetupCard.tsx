@@ -20,7 +20,8 @@ export function BuiltinSetupCard({ status, progress, onStart }: Props) {
         <h2 id="setup-title" className="text-sm font-semibold">Turn on free AI summaries</h2>
         <p className="mt-0.5 text-xs leading-relaxed text-stone-600 dark:text-stone-300">
           Chrome has a built-in AI that runs on your computer: no API key, no cost, and your announcements never leave your laptop.
-          It needs a one-time download of a few GB. Until then you'll see quick summaries made without AI.
+          It needs a one-time download of a few GB, which can take anywhere from a few minutes to a few hours depending on your internet.
+          Chrome keeps downloading in the background even if you close this tab, and you'll see quick summaries made without AI until it's done.
         </p>
         {(running || status === "downloading") && (
           <div className="mt-2">
@@ -28,7 +29,9 @@ export function BuiltinSetupCard({ status, progress, onStart }: Props) {
               <div className={`h-full rounded-full bg-gradient-to-r from-brand-600 to-gold-400 transition-all ${running ? "" : "w-1/3 animate-pulse"}`} style={running ? { width: `${Math.max(pct, 2)}%` } : undefined} />
             </div>
             <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
-              {running ? `Downloading… ${pct}%` : "Chrome is downloading the model in the background. You can keep using the page."}
+              {running
+                ? `Downloading… ${pct}%. You can keep using the page or close it; summaries upgrade automatically when it's done.`
+                : "Chrome is downloading the model in the background. You can keep using the page."}
             </p>
           </div>
         )}
